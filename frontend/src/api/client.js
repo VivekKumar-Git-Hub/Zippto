@@ -1,9 +1,13 @@
 import axios from 'axios'
 
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '')
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL: API_BASE_URL,
   timeout: 20000,
 })
+
+export const CFO_MEMO_PDF_URL = `${API_BASE_URL}/reports/cfo-memo.pdf`
 
 function cleanParams(filters = {}) {
   const p = {}

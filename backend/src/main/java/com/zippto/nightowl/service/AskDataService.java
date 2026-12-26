@@ -340,13 +340,13 @@ public class AskDataService {
                        COUNT(*) AS buyers,
                        SUM(CASE WHEN cnt >= 2 THEN 1 ELSE 0 END) AS repeat_buyers,
                        ROUND(100.0 * AVG(CASE WHEN cnt >= 2 THEN 1.0 ELSE 0.0 END), 2) AS repeat_rate_pct
-                FROM (SELECT customer_id, COUNT(*) AS cnt FROM clean_orders_delivered WHERE since_launch = 1 AND is_night = 1 GROUP BY customer_id)
+                FROM (SELECT customer_id, COUNT(*) AS cnt FROM clean_orders_delivered WHERE since_launch = 1 AND is_night = 1 GROUP BY customer_id) t1
                 UNION ALL
                 SELECT 'Overall Post-Launch Buyers' AS metric,
                        COUNT(*) AS buyers,
                        SUM(CASE WHEN cnt >= 2 THEN 1 ELSE 0 END) AS repeat_buyers,
                        ROUND(100.0 * AVG(CASE WHEN cnt >= 2 THEN 1.0 ELSE 0.0 END), 2) AS repeat_rate_pct
-                FROM (SELECT customer_id, COUNT(*) AS cnt FROM clean_orders_delivered WHERE since_launch = 1 GROUP BY customer_id);
+                FROM (SELECT customer_id, COUNT(*) AS cnt FROM clean_orders_delivered WHERE since_launch = 1 GROUP BY customer_id) t2;
                 """;
             data = repo.queryReadOnly(sql);
             JsonNode halo = artifacts.loadJson("bonus_daytime_behaviour.json");

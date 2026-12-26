@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS analytics.clean_orders_delivered (
     week_num                SMALLINT NOT NULL,
     is_on_time              BOOLEAN NOT NULL,
     night_enabled           BOOLEAN NOT NULL,
-    experiment_group        TEXT NOT NULL REFERENCES analytics.dim_experiment_assignment(experiment_group) DEFERRABLE,
+    experiment_group        TEXT NOT NULL CHECK (experiment_group IN ('free_delivery', 'control')),
     rider_cost_per_order    NUMERIC(8, 2) NOT NULL,
     packaging_cost          NUMERIC(8, 2) NOT NULL,
     night_store_cost_alloc  NUMERIC(10, 4) NOT NULL DEFAULT 0.00,
@@ -167,6 +167,10 @@ CREATE INDEX IF NOT EXISTS idx_deliv_store_date ON analytics.clean_orders_delive
 CREATE INDEX IF NOT EXISTS idx_sn_city_week ON analytics.clean_store_nights(city, week_num);
 CREATE INDEX IF NOT EXISTS idx_raw_order_id ON raw.orders(order_id);
 CREATE INDEX IF NOT EXISTS idx_raw_source ON raw.orders(source_system);
+
+-- Convenience view so read-only queries against analytics schema can audit raw_orders
+CREATE OR REPLACE VIEW analytics.raw_orders AS
+SELECT * FROM raw.orders;
 
 -- Read-only role for Ask the Data / BI tools
 -- CREATE ROLE zippto_readonly LOGIN PASSWORD 'CHANGE_ME';

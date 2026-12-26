@@ -3,7 +3,7 @@ import {
   LayoutDashboard, ShoppingBag, Calculator, Building2, Users,
   FlaskConical, TrendingUp, MessageSquareText, ShieldCheck, Filter, RotateCcw, Moon, FileDown,
 } from 'lucide-react'
-import { zipptoApi } from './api/client'
+import { zipptoApi, CFO_MEMO_PDF_URL } from './api/client'
 import { LoadingState, Badge } from './components/UiParts'
 import OverviewPage from './pages/OverviewPage'
 import OrdersRevenuePage from './pages/OrdersRevenuePage'
@@ -162,7 +162,9 @@ export default function App() {
         </nav>
         <div className="border-t border-slate-200 p-4 text-[11px] text-slate-500 space-y-2">
           <a
-            href="/api/reports/cfo-memo.pdf"
+            href={CFO_MEMO_PDF_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             download="Zippto_Night_Owl_CFO_Memo.pdf"
             className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 transition hover:bg-slate-100"
           >

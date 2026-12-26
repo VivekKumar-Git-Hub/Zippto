@@ -6,6 +6,7 @@ import {
 import { AlertTriangle, CheckCircle2, FileDown, TrendingDown } from 'lucide-react'
 import { KpiCard, Card, Badge } from '../components/UiParts'
 import { fmtNum, fmtInr, fmtInrCompact, fmtPct } from '../utils/format'
+import { CFO_MEMO_PDF_URL } from '../api/client'
 
 export default function OverviewPage({ overview, weekly, cities, filters, onDrillCity }) {
   const k = overview.kpis
@@ -81,7 +82,9 @@ export default function OverviewPage({ overview, weekly, cities, filters, onDril
 
           <div className="flex flex-col items-end gap-2">
             <a
-              href="/api/reports/cfo-memo.pdf"
+              href={CFO_MEMO_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               download="Zippto_Night_Owl_CFO_Memo.pdf"
               className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-slate-800"
             >

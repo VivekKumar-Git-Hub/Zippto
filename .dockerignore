@@ -1,0 +1,12 @@
+.git
+.tools
+.env
+node_modules
+frontend/node_modules
+frontend/dist
+backend/target
+data/raw
+data/cleaned
+data/zippto.db*
+__pycache__
+*.pyc
