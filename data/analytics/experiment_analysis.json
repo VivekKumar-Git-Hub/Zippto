@@ -1,0 +1,633 @@
+{
+  "randomization": {
+    "total_assigned_users": 42000,
+    "free_delivery_users": 21098,
+    "control_users": 20902,
+    "fd_share_pct": 50.233,
+    "srm_chi2": 0.9147,
+    "srm_p_value": 0.3389,
+    "city_balance_chi2": 2.4062,
+    "city_balance_p_value": 0.4925,
+    "city_counts": {
+      "control": {
+        "Bengaluru": 7119,
+        "Gurugram": 3798,
+        "Hyderabad": 3731,
+        "Mumbai": 6254
+      },
+      "free_delivery": {
+        "Bengaluru": 7255,
+        "Gurugram": 3729,
+        "Hyderabad": 3727,
+        "Mumbai": 6387
+      }
+    },
+    "mean_tenure_days": {
+      "free_delivery": 253.62,
+      "control": 256.57,
+      "p_value": 0.0088
+    },
+    "pre_launch_orders_per_user": {
+      "free_delivery": 3.4076,
+      "control": 3.4141,
+      "p_value": 0.8257
+    },
+    "pre_launch_gmv_per_user": {
+      "free_delivery": 1961.78,
+      "control": 1972.91,
+      "p_value": 0.5337
+    },
+    "pre_launch_active_rate_pct": {
+      "free_delivery": 86.82,
+      "control": 85.77,
+      "p_value": 0.0018
+    },
+    "randomization_unit": "customer_id (user-level 50/50 split on 2026-09-28)"
+  },
+  "metrics": [
+    {
+      "metric": "Night conversion rate",
+      "unit": "%",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 21.5281,
+      "control": 21.175,
+      "abs_diff": 0.3531,
+      "rel_lift_pct": 1.67,
+      "t_stat": 0.8829,
+      "p_value": 0.3773,
+      "significant_95": false,
+      "welch_ci_95": [
+        -0.4307,
+        1.1369
+      ],
+      "bootstrap_ci_95": [
+        -0.4212,
+        1.1132
+      ]
+    },
+    {
+      "metric": "Night orders per assigned user (ITT)",
+      "unit": "orders/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 0.7467,
+      "control": 0.6501,
+      "abs_diff": 0.0966,
+      "rel_lift_pct": 14.85,
+      "t_stat": 6.3914,
+      "p_value": 1.661e-10,
+      "significant_95": true,
+      "welch_ci_95": [
+        0.067,
+        0.1262
+      ],
+      "bootstrap_ci_95": [
+        0.0678,
+        0.1255
+      ]
+    },
+    {
+      "metric": "Night orders per night buyer",
+      "unit": "orders/buyer",
+      "n_free_delivery": 4542,
+      "n_control": 4426,
+      "free_delivery": 3.4685,
+      "control": 3.0703,
+      "abs_diff": 0.3982,
+      "rel_lift_pct": 12.97,
+      "t_stat": 11.2959,
+      "p_value": 2.1711e-29,
+      "significant_95": true,
+      "welch_ci_95": [
+        0.3291,
+        0.4674
+      ],
+      "bootstrap_ci_95": [
+        0.3305,
+        0.4672
+      ]
+    },
+    {
+      "metric": "Night repeat rate (among buyers)",
+      "unit": "%",
+      "n_free_delivery": 4542,
+      "n_control": 4426,
+      "free_delivery": 88.111,
+      "control": 83.258,
+      "abs_diff": 4.8529,
+      "rel_lift_pct": 5.83,
+      "t_stat": 6.5695,
+      "p_value": 5.3385e-11,
+      "significant_95": true,
+      "welch_ci_95": [
+        3.4051,
+        6.3008
+      ],
+      "bootstrap_ci_95": [
+        3.3298,
+        6.3282
+      ]
+    },
+    {
+      "metric": "Night GMV per assigned user",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 355.0855,
+      "control": 308.5141,
+      "abs_diff": 46.5714,
+      "rel_lift_pct": 15.1,
+      "t_stat": 6.2776,
+      "p_value": 3.4733e-10,
+      "significant_95": true,
+      "welch_ci_95": [
+        32.0307,
+        61.1121
+      ],
+      "bootstrap_ci_95": [
+        32.46,
+        61.0149
+      ]
+    },
+    {
+      "metric": "Night CM per assigned user (incl. store cost)",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": -24.5768,
+      "control": -5.4058,
+      "abs_diff": -19.1711,
+      "rel_lift_pct": 354.64,
+      "t_stat": -28.2755,
+      "p_value": 4.881e-174,
+      "significant_95": true,
+      "welch_ci_95": [
+        -20.5,
+        -17.8422
+      ],
+      "bootstrap_ci_95": [
+        -20.4791,
+        -17.8749
+      ]
+    },
+    {
+      "metric": "Night CM per assigned user (excl. fixed store cost)",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 27.8211,
+      "control": 40.2984,
+      "abs_diff": -12.4774,
+      "rel_lift_pct": -30.96,
+      "t_stat": -14.574,
+      "p_value": 5.5028e-48,
+      "significant_95": true,
+      "welch_ci_95": [
+        -14.1554,
+        -10.7993
+      ],
+      "bootstrap_ci_95": [
+        -14.091,
+        -10.8563
+      ]
+    },
+    {
+      "metric": "Day orders per assigned user (spillover check)",
+      "unit": "orders/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 3.4539,
+      "control": 3.4213,
+      "abs_diff": 0.0326,
+      "rel_lift_pct": 0.95,
+      "t_stat": 1.0912,
+      "p_value": 0.2752,
+      "significant_95": false,
+      "welch_ci_95": [
+        -0.026,
+        0.0912
+      ],
+      "bootstrap_ci_95": [
+        -0.0269,
+        0.0914
+      ]
+    },
+    {
+      "metric": "Total orders per assigned user (Day+Night)",
+      "unit": "orders/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 4.2006,
+      "control": 4.0714,
+      "abs_diff": 0.1292,
+      "rel_lift_pct": 3.17,
+      "t_stat": 3.8559,
+      "p_value": 0.0001,
+      "significant_95": true,
+      "welch_ci_95": [
+        0.0635,
+        0.1949
+      ],
+      "bootstrap_ci_95": [
+        0.0644,
+        0.1957
+      ]
+    },
+    {
+      "metric": "Total CM per assigned user (Day+Night)",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 311.9727,
+      "control": 326.1314,
+      "abs_diff": -14.1587,
+      "rel_lift_pct": -4.34,
+      "t_stat": -4.4546,
+      "p_value": 8.4277e-06,
+      "significant_95": true,
+      "welch_ci_95": [
+        -20.3885,
+        -7.9289
+      ],
+      "bootstrap_ci_95": [
+        -20.4083,
+        -8.0658
+      ]
+    },
+    {
+      "metric": "Night AOV (cluster-bootstrapped)",
+      "unit": "INR/order",
+      "n_free_delivery": 4542,
+      "n_control": 4426,
+      "free_delivery": 475.54,
+      "control": 474.54,
+      "abs_diff": 0.99,
+      "rel_lift_pct": 0.21,
+      "t_stat": 0.3825,
+      "p_value": 0.7021,
+      "significant_95": false,
+      "bootstrap_ci_95": [
+        -3.97,
+        5.95
+      ]
+    },
+    {
+      "metric": "Night CM per order (excl. fixed store cost, cluster-boot)",
+      "unit": "INR/order",
+      "n_free_delivery": 4542,
+      "n_control": 4426,
+      "free_delivery": 37.26,
+      "control": 61.99,
+      "abs_diff": -24.73,
+      "rel_lift_pct": -39.89,
+      "t_stat": -40.8639,
+      "p_value": 0.0,
+      "significant_95": true,
+      "bootstrap_ci_95": [
+        -25.95,
+        -23.56
+      ]
+    },
+    {
+      "metric": "Night CM per order (incl. fixed store cost, cluster-boot)",
+      "unit": "INR/order",
+      "n_free_delivery": 4542,
+      "n_control": 4426,
+      "free_delivery": -32.91,
+      "control": -8.31,
+      "abs_diff": -24.6,
+      "rel_lift_pct": 295.84,
+      "t_stat": -31.4801,
+      "p_value": 0.0,
+      "significant_95": true,
+      "bootstrap_ci_95": [
+        -26.08,
+        -23.04
+      ]
+    },
+    {
+      "metric": "Night Net GMV per assigned user",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 345.481,
+      "control": 300.0765,
+      "abs_diff": 45.4045,
+      "rel_lift_pct": 15.13,
+      "t_stat": 6.275,
+      "p_value": 3.5298e-10,
+      "mann_whitney_p": 0.0243,
+      "significant_95": true,
+      "bootstrap_ci_95": [
+        31.2014,
+        58.3597
+      ],
+      "test_rationale": "Welch t-test + Mann-Whitney U (right-skewed user spend) + 95% bootstrap CI"
+    },
+    {
+      "metric": "Night Refund INR per assigned user",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 9.6045,
+      "control": 8.4376,
+      "abs_diff": 1.1669,
+      "rel_lift_pct": 13.83,
+      "t_stat": 1.8545,
+      "p_value": 0.0637,
+      "mann_whitney_p": 0.001,
+      "significant_95": false,
+      "bootstrap_ci_95": [
+        -0.0499,
+        2.3806
+      ],
+      "test_rationale": "Welch t-test + Mann-Whitney U (zero-inflated refund amounts) + 95% bootstrap CI"
+    },
+    {
+      "metric": "Total GMV per assigned user (Day+Night)",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 2346.4252,
+      "control": 2272.4585,
+      "abs_diff": 73.9667,
+      "rel_lift_pct": 3.25,
+      "t_stat": 3.817,
+      "p_value": 0.0001,
+      "mann_whitney_p": 0.0119,
+      "significant_95": true,
+      "bootstrap_ci_95": [
+        37.3642,
+        110.8062
+      ],
+      "test_rationale": "Welch t-test + Mann-Whitney U + 95% bootstrap CI"
+    },
+    {
+      "metric": "Total Net GMV per assigned user (Day+Night)",
+      "unit": "INR/user",
+      "n_free_delivery": 21098,
+      "n_control": 20902,
+      "free_delivery": 2300.9463,
+      "control": 2228.2872,
+      "abs_diff": 72.659,
+      "rel_lift_pct": 3.26,
+      "t_stat": 3.8132,
+      "p_value": 0.0001,
+      "mann_whitney_p": 0.012,
+      "significant_95": true,
+      "bootstrap_ci_95": [
+        38.4393,
+        112.0728
+      ],
+      "test_rationale": "Welch t-test + Mann-Whitney U + 95% bootstrap CI"
+    }
+  ],
+  "weekly_impact": [
+    {
+      "week_num": 9,
+      "week_start": "2026-09-28",
+      "week_label": "W9 (Sep 28)",
+      "fd_orders": 2287,
+      "ctrl_orders": 1659,
+      "fd_orders_per_user": 0.1084,
+      "ctrl_orders_per_user": 0.0794,
+      "abs_diff": 0.029,
+      "lift_pct": 36.57,
+      "lift_ci_low_pct": 28.02,
+      "lift_ci_high_pct": 45.13,
+      "p_value": 5.6076e-17,
+      "significant_95": true,
+      "fd_conv_pct": 8.57,
+      "ctrl_conv_pct": 6.61,
+      "fd_cm_var_per_user": 3.97,
+      "ctrl_cm_var_per_user": 4.74
+    },
+    {
+      "week_num": 10,
+      "week_start": "2026-10-05",
+      "week_label": "W10 (Oct 05)",
+      "fd_orders": 2117,
+      "ctrl_orders": 1649,
+      "fd_orders_per_user": 0.1003,
+      "ctrl_orders_per_user": 0.0789,
+      "abs_diff": 0.0214,
+      "lift_pct": 27.19,
+      "lift_ci_low_pct": 18.9,
+      "lift_ci_high_pct": 35.48,
+      "p_value": 1.3071e-10,
+      "significant_95": true,
+      "fd_conv_pct": 8.14,
+      "ctrl_conv_pct": 6.75,
+      "fd_cm_var_per_user": 3.84,
+      "ctrl_cm_var_per_user": 5.01
+    },
+    {
+      "week_num": 11,
+      "week_start": "2026-10-12",
+      "week_label": "W11 (Oct 12)",
+      "fd_orders": 2012,
+      "ctrl_orders": 1779,
+      "fd_orders_per_user": 0.0954,
+      "ctrl_orders_per_user": 0.0851,
+      "abs_diff": 0.0103,
+      "lift_pct": 12.05,
+      "lift_ci_low_pct": 4.29,
+      "lift_ci_high_pct": 19.8,
+      "p_value": 0.0023,
+      "significant_95": true,
+      "fd_conv_pct": 7.67,
+      "ctrl_conv_pct": 7.09,
+      "fd_cm_var_per_user": 3.51,
+      "ctrl_cm_var_per_user": 5.26
+    },
+    {
+      "week_num": 12,
+      "week_start": "2026-10-19",
+      "week_label": "W12 (Oct 19)",
+      "fd_orders": 1908,
+      "ctrl_orders": 1652,
+      "fd_orders_per_user": 0.0904,
+      "ctrl_orders_per_user": 0.079,
+      "abs_diff": 0.0114,
+      "lift_pct": 14.42,
+      "lift_ci_low_pct": 6.47,
+      "lift_ci_high_pct": 22.38,
+      "p_value": 0.0004,
+      "significant_95": true,
+      "fd_conv_pct": 7.48,
+      "ctrl_conv_pct": 6.75,
+      "fd_cm_var_per_user": 3.37,
+      "ctrl_cm_var_per_user": 4.87
+    },
+    {
+      "week_num": 13,
+      "week_start": "2026-10-26",
+      "week_label": "W13 (Oct 26)",
+      "fd_orders": 1863,
+      "ctrl_orders": 1675,
+      "fd_orders_per_user": 0.0883,
+      "ctrl_orders_per_user": 0.0801,
+      "abs_diff": 0.0082,
+      "lift_pct": 10.19,
+      "lift_ci_low_pct": 2.31,
+      "lift_ci_high_pct": 18.07,
+      "p_value": 0.0112,
+      "significant_95": true,
+      "fd_conv_pct": 7.31,
+      "ctrl_conv_pct": 6.78,
+      "fd_cm_var_per_user": 3.31,
+      "ctrl_cm_var_per_user": 4.96
+    },
+    {
+      "week_num": 14,
+      "week_start": "2026-11-02",
+      "week_label": "W14 (Nov 02)",
+      "fd_orders": 1934,
+      "ctrl_orders": 1703,
+      "fd_orders_per_user": 0.0917,
+      "ctrl_orders_per_user": 0.0815,
+      "abs_diff": 0.0102,
+      "lift_pct": 12.51,
+      "lift_ci_low_pct": 4.68,
+      "lift_ci_high_pct": 20.34,
+      "p_value": 0.0017,
+      "significant_95": true,
+      "fd_conv_pct": 7.54,
+      "ctrl_conv_pct": 6.89,
+      "fd_cm_var_per_user": 3.47,
+      "ctrl_cm_var_per_user": 5.1
+    },
+    {
+      "week_num": 15,
+      "week_start": "2026-11-09",
+      "week_label": "W15 (Nov 09)",
+      "fd_orders": 1856,
+      "ctrl_orders": 1711,
+      "fd_orders_per_user": 0.088,
+      "ctrl_orders_per_user": 0.0819,
+      "abs_diff": 0.0061,
+      "lift_pct": 7.47,
+      "lift_ci_low_pct": -0.37,
+      "lift_ci_high_pct": 15.31,
+      "p_value": 0.062,
+      "significant_95": false,
+      "fd_conv_pct": 7.19,
+      "ctrl_conv_pct": 6.77,
+      "fd_cm_var_per_user": 3.22,
+      "ctrl_cm_var_per_user": 5.05
+    },
+    {
+      "week_num": 16,
+      "week_start": "2026-11-16",
+      "week_label": "W16 (Nov 16)",
+      "fd_orders": 1777,
+      "ctrl_orders": 1761,
+      "fd_orders_per_user": 0.0842,
+      "ctrl_orders_per_user": 0.0843,
+      "abs_diff": -0.0,
+      "lift_pct": -0.03,
+      "lift_ci_low_pct": -7.5,
+      "lift_ci_high_pct": 7.44,
+      "p_value": 0.994,
+      "significant_95": false,
+      "fd_conv_pct": 6.92,
+      "ctrl_conv_pct": 7.17,
+      "fd_cm_var_per_user": 3.14,
+      "ctrl_cm_var_per_user": 5.31
+    }
+  ],
+  "novelty_trend": {
+    "slope_pct_per_week": -4.26,
+    "intercept": 68.27,
+    "r_squared": 0.814,
+    "p_value": 0.0022,
+    "week_9_lift_pct": 36.57,
+    "week_16_lift_pct": -0.03,
+    "interpretation": "Sharp, statistically significant decay from +36.57% in launch week (W9) to -0.03% by W16 \u2014 classic novelty effect."
+  },
+  "subsidy_economics": {
+    "waived_delivery_fees_inr": 393850.0,
+    "fd_night_cm_var_per_user_inr": 27.82,
+    "ctrl_night_cm_var_per_user_inr": 40.3,
+    "incremental_cm_var_per_user_inr": -12.48,
+    "incremental_cm_var_total_inr": -263247.9,
+    "w16_steady_state_fd_cm_var_per_user": 3.14,
+    "w16_steady_state_ctrl_cm_var_per_user": 5.31
+  },
+  "by_city": [
+    {
+      "city": "Bengaluru",
+      "fd_users": 7255,
+      "ctrl_users": 7119,
+      "fd_orders_per_user": 0.7359,
+      "ctrl_orders_per_user": 0.6646,
+      "lift_pct": 10.74,
+      "p_value": 0.0057,
+      "fd_cm_var_per_user": 28.24,
+      "ctrl_cm_var_per_user": 41.09
+    },
+    {
+      "city": "Mumbai",
+      "fd_users": 6387,
+      "ctrl_users": 6254,
+      "fd_orders_per_user": 0.7681,
+      "ctrl_orders_per_user": 0.6503,
+      "lift_pct": 18.12,
+      "p_value": 0.0,
+      "fd_cm_var_per_user": 28.01,
+      "ctrl_cm_var_per_user": 40.27
+    },
+    {
+      "city": "Gurugram",
+      "fd_users": 3729,
+      "ctrl_users": 3798,
+      "fd_orders_per_user": 0.7654,
+      "ctrl_orders_per_user": 0.628,
+      "lift_pct": 21.88,
+      "p_value": 0.0001,
+      "fd_cm_var_per_user": 27.93,
+      "ctrl_cm_var_per_user": 38.35
+    },
+    {
+      "city": "Hyderabad",
+      "fd_users": 3727,
+      "ctrl_users": 3731,
+      "fd_orders_per_user": 0.7124,
+      "ctrl_orders_per_user": 0.6449,
+      "lift_pct": 10.47,
+      "p_value": 0.0558,
+      "fd_cm_var_per_user": 26.58,
+      "ctrl_cm_var_per_user": 40.81
+    }
+  ],
+  "refund_behaviour_night": {
+    "free_delivery": {
+      "orders": 15754,
+      "refunded_orders": 738,
+      "refund_order_pct": 4.68,
+      "refund_gmv_pct": 2.7,
+      "total_gmv": 7491593.21,
+      "total_net_gmv": 7288957.2,
+      "total_refunds": 202636.01
+    },
+    "control": {
+      "orders": 13589,
+      "refunded_orders": 619,
+      "refund_order_pct": 4.56,
+      "refund_gmv_pct": 2.73,
+      "total_gmv": 6448561.05,
+      "total_net_gmv": 6272198.78,
+      "total_refunds": 176362.27
+    }
+  },
+  "methodology_notes": {
+    "randomization_unit": "customer_id (42,000 assigned users; orders are NEVER treated as independent observations)",
+    "test_selection": [
+      "Binary conversion & repeat rates: Two-proportion / Welch test at user level + bootstrap CI.",
+      "Right-skewed / zero-inflated user counts & spend (orders, GMV, Net GMV, refunds, CM): Welch t-test (valid by CLT at n > 20,000/arm) cross-checked with nonparametric Mann-Whitney U and user-level bootstrap 95% CI.",
+      "Order-level ratios (AOV, CM/order): Cluster-bootstrapped at customer_id level to preserve within-user correlation.",
+      "Non-significant p-values (e.g., conversion p=0.377, AOV p=0.702, W16 lift p=0.994) indicate insufficient evidence to reject the null hypothesis \u2014 NOT absolute proof of zero effect; interpret alongside the 95% CI bounds."
+    ]
+  }
+}

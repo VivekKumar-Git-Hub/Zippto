@@ -1,0 +1,462 @@
+{
+  "history_days": 56,
+  "history_weeks": 8,
+  "selected_model": "OLS Linear Trend + Day-of-Week Seasonality",
+  "best_cv_model": "Last 4-Week DOW Mean",
+  "holdout_evaluation_14d": {
+    "Naive Overall Mean": {
+      "mae": 25.05,
+      "rmse": 30.79,
+      "mape_pct": 5.09
+    },
+    "Day-of-Week Seasonal Mean": {
+      "mae": 23.4,
+      "rmse": 29.34,
+      "mape_pct": 4.76
+    },
+    "OLS Linear Trend + DOW": {
+      "mae": 23.6,
+      "rmse": 26.7,
+      "mape_pct": 4.61
+    },
+    "Last 4-Week DOW Mean": {
+      "mae": 18.29,
+      "rmse": 23.96,
+      "mape_pct": 3.7
+    }
+  },
+  "daily_trend_slope_orders_per_day": -1.053,
+  "weekly_history": [
+    {
+      "week_num": 9,
+      "week_start": "2026-09-28",
+      "week_label": "W9 (Sep 28)",
+      "type": "actual",
+      "orders": 3946,
+      "gmv": 1850449.86,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 10,
+      "week_start": "2026-10-05",
+      "week_label": "W10 (Oct 05)",
+      "type": "actual",
+      "orders": 3766,
+      "gmv": 1810532.71,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 11,
+      "week_start": "2026-10-12",
+      "week_label": "W11 (Oct 12)",
+      "type": "actual",
+      "orders": 3791,
+      "gmv": 1796406.79,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 12,
+      "week_start": "2026-10-19",
+      "week_label": "W12 (Oct 19)",
+      "type": "actual",
+      "orders": 3560,
+      "gmv": 1686686.26,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 13,
+      "week_start": "2026-10-26",
+      "week_label": "W13 (Oct 26)",
+      "type": "actual",
+      "orders": 3538,
+      "gmv": 1682837.46,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 14,
+      "week_start": "2026-11-02",
+      "week_label": "W14 (Nov 02)",
+      "type": "actual",
+      "orders": 3637,
+      "gmv": 1737779.54,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 15,
+      "week_start": "2026-11-09",
+      "week_label": "W15 (Nov 09)",
+      "type": "actual",
+      "orders": 3567,
+      "gmv": 1686725.7,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    },
+    {
+      "week_num": 16,
+      "week_start": "2026-11-16",
+      "week_label": "W16 (Nov 16)",
+      "type": "actual",
+      "orders": 3538,
+      "gmv": 1688735.94,
+      "ci_80_low": null,
+      "ci_80_high": null,
+      "ci_95_low": null,
+      "ci_95_high": null
+    }
+  ],
+  "weekly_forecast": [
+    {
+      "week_num": 17,
+      "week_start": "2026-11-23",
+      "week_label": "W17 (Nov 23)",
+      "type": "forecast",
+      "orders": 3436.0,
+      "ci_80_low": 3343.0,
+      "ci_80_high": 3528.0,
+      "ci_95_low": 3294.0,
+      "ci_95_high": 3577.0
+    },
+    {
+      "week_num": 18,
+      "week_start": "2026-11-30",
+      "week_label": "W18 (Nov 30)",
+      "type": "forecast",
+      "orders": 3384.0,
+      "ci_80_low": 3292.0,
+      "ci_80_high": 3477.0,
+      "ci_95_low": 3242.0,
+      "ci_95_high": 3526.0
+    },
+    {
+      "week_num": 19,
+      "week_start": "2026-12-07",
+      "week_label": "W19 (Dec 07)",
+      "type": "forecast",
+      "orders": 3332.0,
+      "ci_80_low": 3240.0,
+      "ci_80_high": 3425.0,
+      "ci_95_low": 3191.0,
+      "ci_95_high": 3474.0
+    },
+    {
+      "week_num": 20,
+      "week_start": "2026-12-14",
+      "week_label": "W20 (Dec 14)",
+      "type": "forecast",
+      "orders": 3281.0,
+      "ci_80_low": 3188.0,
+      "ci_80_high": 3374.0,
+      "ci_95_low": 3139.0,
+      "ci_95_high": 3423.0
+    }
+  ],
+  "daily_forecast_28d": [
+    {
+      "date": "2026-11-23",
+      "week_num": 17,
+      "dow": "Monday",
+      "predicted_orders": 483.6,
+      "ci_80_low": 447.9,
+      "ci_80_high": 519.3,
+      "ci_95_low": 429.0,
+      "ci_95_high": 538.2
+    },
+    {
+      "date": "2026-11-24",
+      "week_num": 17,
+      "dow": "Tuesday",
+      "predicted_orders": 496.8,
+      "ci_80_low": 461.1,
+      "ci_80_high": 532.5,
+      "ci_95_low": 442.2,
+      "ci_95_high": 551.4
+    },
+    {
+      "date": "2026-11-25",
+      "week_num": 17,
+      "dow": "Wednesday",
+      "predicted_orders": 505.3,
+      "ci_80_low": 469.6,
+      "ci_80_high": 541.0,
+      "ci_95_low": 450.7,
+      "ci_95_high": 559.9
+    },
+    {
+      "date": "2026-11-26",
+      "week_num": 17,
+      "dow": "Thursday",
+      "predicted_orders": 476.3,
+      "ci_80_low": 440.6,
+      "ci_80_high": 512.0,
+      "ci_95_low": 421.7,
+      "ci_95_high": 530.9
+    },
+    {
+      "date": "2026-11-27",
+      "week_num": 17,
+      "dow": "Friday",
+      "predicted_orders": 493.1,
+      "ci_80_low": 457.4,
+      "ci_80_high": 528.8,
+      "ci_95_low": 438.5,
+      "ci_95_high": 547.7
+    },
+    {
+      "date": "2026-11-28",
+      "week_num": 17,
+      "dow": "Saturday",
+      "predicted_orders": 487.6,
+      "ci_80_low": 451.9,
+      "ci_80_high": 523.3,
+      "ci_95_low": 433.0,
+      "ci_95_high": 542.2
+    },
+    {
+      "date": "2026-11-29",
+      "week_num": 17,
+      "dow": "Sunday",
+      "predicted_orders": 492.9,
+      "ci_80_low": 457.3,
+      "ci_80_high": 528.6,
+      "ci_95_low": 438.4,
+      "ci_95_high": 547.5
+    },
+    {
+      "date": "2026-11-30",
+      "week_num": 18,
+      "dow": "Monday",
+      "predicted_orders": 476.2,
+      "ci_80_low": 440.0,
+      "ci_80_high": 512.4,
+      "ci_95_low": 420.8,
+      "ci_95_high": 531.6
+    },
+    {
+      "date": "2026-12-01",
+      "week_num": 18,
+      "dow": "Tuesday",
+      "predicted_orders": 489.5,
+      "ci_80_low": 453.3,
+      "ci_80_high": 525.7,
+      "ci_95_low": 434.1,
+      "ci_95_high": 544.8
+    },
+    {
+      "date": "2026-12-02",
+      "week_num": 18,
+      "dow": "Wednesday",
+      "predicted_orders": 498.0,
+      "ci_80_low": 461.8,
+      "ci_80_high": 534.2,
+      "ci_95_low": 442.6,
+      "ci_95_high": 553.3
+    },
+    {
+      "date": "2026-12-03",
+      "week_num": 18,
+      "dow": "Thursday",
+      "predicted_orders": 469.0,
+      "ci_80_low": 432.8,
+      "ci_80_high": 505.2,
+      "ci_95_low": 413.6,
+      "ci_95_high": 524.3
+    },
+    {
+      "date": "2026-12-04",
+      "week_num": 18,
+      "dow": "Friday",
+      "predicted_orders": 485.7,
+      "ci_80_low": 449.5,
+      "ci_80_high": 521.9,
+      "ci_95_low": 430.3,
+      "ci_95_high": 541.1
+    },
+    {
+      "date": "2026-12-05",
+      "week_num": 18,
+      "dow": "Saturday",
+      "predicted_orders": 480.2,
+      "ci_80_low": 444.0,
+      "ci_80_high": 516.4,
+      "ci_95_low": 424.8,
+      "ci_95_high": 535.6
+    },
+    {
+      "date": "2026-12-06",
+      "week_num": 18,
+      "dow": "Sunday",
+      "predicted_orders": 485.6,
+      "ci_80_low": 449.4,
+      "ci_80_high": 521.8,
+      "ci_95_low": 430.2,
+      "ci_95_high": 540.9
+    },
+    {
+      "date": "2026-12-07",
+      "week_num": 19,
+      "dow": "Monday",
+      "predicted_orders": 468.8,
+      "ci_80_low": 432.0,
+      "ci_80_high": 505.6,
+      "ci_95_low": 412.6,
+      "ci_95_high": 525.1
+    },
+    {
+      "date": "2026-12-08",
+      "week_num": 19,
+      "dow": "Tuesday",
+      "predicted_orders": 482.1,
+      "ci_80_low": 445.3,
+      "ci_80_high": 518.9,
+      "ci_95_low": 425.8,
+      "ci_95_high": 538.4
+    },
+    {
+      "date": "2026-12-09",
+      "week_num": 19,
+      "dow": "Wednesday",
+      "predicted_orders": 490.6,
+      "ci_80_low": 453.8,
+      "ci_80_high": 527.4,
+      "ci_95_low": 434.3,
+      "ci_95_high": 546.9
+    },
+    {
+      "date": "2026-12-10",
+      "week_num": 19,
+      "dow": "Thursday",
+      "predicted_orders": 461.6,
+      "ci_80_low": 424.8,
+      "ci_80_high": 498.4,
+      "ci_95_low": 405.3,
+      "ci_95_high": 517.9
+    },
+    {
+      "date": "2026-12-11",
+      "week_num": 19,
+      "dow": "Friday",
+      "predicted_orders": 478.3,
+      "ci_80_low": 441.5,
+      "ci_80_high": 515.1,
+      "ci_95_low": 422.1,
+      "ci_95_high": 534.6
+    },
+    {
+      "date": "2026-12-12",
+      "week_num": 19,
+      "dow": "Saturday",
+      "predicted_orders": 472.8,
+      "ci_80_low": 436.0,
+      "ci_80_high": 509.6,
+      "ci_95_low": 416.6,
+      "ci_95_high": 529.1
+    },
+    {
+      "date": "2026-12-13",
+      "week_num": 19,
+      "dow": "Sunday",
+      "predicted_orders": 478.2,
+      "ci_80_low": 441.4,
+      "ci_80_high": 515.0,
+      "ci_95_low": 421.9,
+      "ci_95_high": 534.5
+    },
+    {
+      "date": "2026-12-14",
+      "week_num": 20,
+      "dow": "Monday",
+      "predicted_orders": 461.5,
+      "ci_80_low": 424.0,
+      "ci_80_high": 498.9,
+      "ci_95_low": 404.1,
+      "ci_95_high": 518.8
+    },
+    {
+      "date": "2026-12-15",
+      "week_num": 20,
+      "dow": "Tuesday",
+      "predicted_orders": 474.7,
+      "ci_80_low": 437.2,
+      "ci_80_high": 512.2,
+      "ci_95_low": 417.4,
+      "ci_95_high": 532.0
+    },
+    {
+      "date": "2026-12-16",
+      "week_num": 20,
+      "dow": "Wednesday",
+      "predicted_orders": 483.2,
+      "ci_80_low": 445.7,
+      "ci_80_high": 520.7,
+      "ci_95_low": 425.9,
+      "ci_95_high": 540.5
+    },
+    {
+      "date": "2026-12-17",
+      "week_num": 20,
+      "dow": "Thursday",
+      "predicted_orders": 454.2,
+      "ci_80_low": 416.7,
+      "ci_80_high": 491.7,
+      "ci_95_low": 396.9,
+      "ci_95_high": 511.5
+    },
+    {
+      "date": "2026-12-18",
+      "week_num": 20,
+      "dow": "Friday",
+      "predicted_orders": 471.0,
+      "ci_80_low": 433.5,
+      "ci_80_high": 508.4,
+      "ci_95_low": 413.6,
+      "ci_95_high": 528.3
+    },
+    {
+      "date": "2026-12-19",
+      "week_num": 20,
+      "dow": "Saturday",
+      "predicted_orders": 465.5,
+      "ci_80_low": 428.0,
+      "ci_80_high": 502.9,
+      "ci_95_low": 408.1,
+      "ci_95_high": 522.8
+    },
+    {
+      "date": "2026-12-20",
+      "week_num": 20,
+      "dow": "Sunday",
+      "predicted_orders": 470.8,
+      "ci_80_low": 433.4,
+      "ci_80_high": 508.3,
+      "ci_95_low": 413.5,
+      "ci_95_high": 528.2
+    }
+  ],
+  "steady_state_baseline_weekly": 3538,
+  "limitations": [
+    "Only 8 weeks (56 days) of post-launch night history exist; annual seasonality and holiday spikes cannot be estimated.",
+    "Weeks 9-11 include a decaying free-delivery novelty spike (+36.6% -> +12.0%), which creates a negative linear trend if left unadjusted.",
+    "Forecast assumes current pricing, store count (16 night-enabled stores), and zero major competitor or weather shocks.",
+    "Prediction intervals widen for later weeks and reflect residual daily variance plus parameter uncertainty."
+  ]
+}

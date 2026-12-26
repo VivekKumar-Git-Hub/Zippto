@@ -1,0 +1,21 @@
+{
+  "reporting_period_all": "2026-08-03 to 2026-11-22 (16 weeks)",
+  "reporting_period_post_launch": "2026-09-28 to 2026-11-22 (8 weeks, 56 nights)",
+  "total_delivered_16w": 316981,
+  "total_delivered_post": 173726,
+  "night_orders_post": 29343,
+  "day_orders_post": 144383,
+  "night_share_pct": 16.89,
+  "total_gmv_post": 97003805.44,
+  "total_net_gmv_post": 95121024.41,
+  "total_cm_post": 13398800.33,
+  "total_cm_night": -631513.43,
+  "total_cm_day": 14030313.76,
+  "night_cm_per_order": -21.52,
+  "day_cm_per_order": 97.17,
+  "most_negative_city": "Hyderabad",
+  "night_repeat_rate_pct": 85.72,
+  "experiment_lift_pct": 14.85,
+  "duplicates_removed": 3702,
+  "raw_utc_rows": 102224
+}

@@ -1,0 +1,240 @@
+{
+  "raw_total_rows": 340249,
+  "after_dedup_rows": 336547,
+  "after_test_removal_rows": 335647,
+  "delivered_rows": 316981,
+  "cancelled_rows": 8661,
+  "refund_rows": 10005,
+  "unique_store_nights_possible": 896,
+  "zero_order_store_nights": 0,
+  "issues": [
+    {
+      "issue": "Duplicate order_id rows (incl. dirty re-emissions)",
+      "rows_affected": 3702,
+      "action": "Deduplicated by order_id (keep='first') after verifying 0 semantic diffs post-normalization. Exact full-row dedup would only catch 1,133 and miss 2,569 dirty duplicates.",
+      "before": 340249,
+      "after": 336547,
+      "details": {
+        "exact_full_row_dups": 1133,
+        "by_status": {
+          "DELIVERED": 3477,
+          "REFUNDED": 123,
+          "CANCELLED": 102
+        },
+        "test_overlap": 17
+      },
+      "source_table": "orders.csv (raw)",
+      "validation": "PASS: 0 semantic diffs within duplicate order_id groups after normalization."
+    },
+    {
+      "issue": "Test / QA orders (is_test=True, customer_id=C_TEST_QA)",
+      "rows_affected": 900,
+      "action": "Excluded rows where is_test=True (100% identical to customer_id='C_TEST_QA'; 917 raw rows, 900 after dedup).",
+      "before": 336547,
+      "after": 335647,
+      "details": {
+        "raw_test_rows": 917,
+        "by_status_after_dedup": {
+          "DELIVERED": 870,
+          "CANCELLED": 30
+        }
+      },
+      "source_table": "orders.csv (after dedup)",
+      "validation": "PASS: 100% overlap between is_test=True and customer_id='C_TEST_QA'."
+    },
+    {
+      "issue": "Mixed UTC & IST timestamps (source_system='legacy_pos')",
+      "rows_affected": 102224,
+      "action": "Parsed ISO-8601 'Z' timestamps as UTC and converted to Asia/Kolkata (+05:30). Retained original created_at & is_utc flag.",
+      "before": 340249,
+      "after": 340249,
+      "details": {
+        "utc_raw_night_0_3": 7504,
+        "utc_ist_night_0_3": 10206,
+        "overlap": 0
+      },
+      "source_table": "orders.csv (raw)",
+      "validation": "PASS: 100% of legacy_pos rows end in 'Z'; 0 null IST conversions."
+    },
+    {
+      "issue": "Inconsistent city spellings (13 variants -> 4 canonical cities)",
+      "rows_affected": 102359,
+      "action": "Trimmed & mapped aliases (BLR/Bangalore/bengaluru -> Bengaluru; Bombay/mumbai -> Mumbai; Gurgaon/gurugram -> Gurugram; Hyd/hyderabad -> Hyderabad). Verified 0 mismatches vs stores.city.",
+      "before": 13,
+      "after": 4,
+      "details": {
+        "variants": [
+          {
+            "city_clean": "Bengaluru",
+            "city": "Bengaluru",
+            "row_count": 80300
+          },
+          {
+            "city_clean": "Bengaluru",
+            "city": "bengaluru ",
+            "row_count": 11624
+          },
+          {
+            "city_clean": "Bengaluru",
+            "city": "Bangalore",
+            "row_count": 11578
+          },
+          {
+            "city_clean": "Bengaluru",
+            "city": "BLR",
+            "row_count": 11501
+          },
+          {
+            "city_clean": "Gurugram",
+            "city": "Gurugram",
+            "row_count": 42640
+          },
+          {
+            "city_clean": "Gurugram",
+            "city": "Gurgaon",
+            "row_count": 9228
+          },
+          {
+            "city_clean": "Gurugram",
+            "city": "gurugram",
+            "row_count": 9088
+          },
+          {
+            "city_clean": "Hyderabad",
+            "city": "Hyderabad",
+            "row_count": 42111
+          },
+          {
+            "city_clean": "Hyderabad",
+            "city": "hyderabad ",
+            "row_count": 9041
+          },
+          {
+            "city_clean": "Hyderabad",
+            "city": "Hyd",
+            "row_count": 9035
+          },
+          {
+            "city_clean": "Mumbai",
+            "city": "Mumbai",
+            "row_count": 72839
+          },
+          {
+            "city_clean": "Mumbai",
+            "city": "Bombay",
+            "row_count": 15687
+          },
+          {
+            "city_clean": "Mumbai",
+            "city": "mumbai",
+            "row_count": 15577
+          }
+        ],
+        "note": "After dedup: 101,238 rows; after dedup + test removal: 100,969 rows."
+      },
+      "source_table": "orders.csv (raw)",
+      "validation": "Verified: 102,359 raw rows in orders.csv (30.1%). customers.csv, stores.csv, and riders.csv had 0 non-canonical rows. 0 mismatches vs dim_stores.city after cleaning."
+    },
+    {
+      "issue": "Refunds stored as separate negative rows (-R suffix)",
+      "rows_affected": 10005,
+      "action": "Separated from delivered orders (did NOT delete!), stripped '-R' suffix, aggregated positive refund_amount onto parent delivered order (100% matched; 0 orphans).",
+      "before": 335647,
+      "after": 316981,
+      "details": {
+        "refund_rows": 10005,
+        "cancelled_rows_separated": 8661,
+        "full_refunds": 108
+      },
+      "source_table": "orders.csv (dedup, non-test)",
+      "validation": "PASS: 10,005/10,005 linked to parent delivered order (0 orphans); retained in clean_orders_refunds."
+    },
+    {
+      "issue": "Cancelled orders (null delivered_minutes)",
+      "rows_affected": 8661,
+      "action": "Retained in separate orders_cancelled table for audit; excluded from delivered-order KPIs per definition.",
+      "before": 325642,
+      "after": 316981,
+      "details": {
+        "cancelled_rate_pct": 2.66
+      },
+      "source_table": "orders.csv (dedup, non-test)",
+      "validation": "PASS: 8,661 retained in clean_orders_cancelled; excluded from delivered KPIs."
+    }
+  ],
+  "other_observations": {
+    "sla_shift_check": [
+      {
+        "is_night": 0,
+        "promised_minutes": 10,
+        "orders": 144383,
+        "mean_delivered_min": 9.121946489545168,
+        "median_delivered_min": 9.0,
+        "p90_delivered_min": 14.0,
+        "on_time_pct": 66.58401612378188,
+        "clipped_at_4_pct": 9.878586814237133
+      },
+      {
+        "is_night": 1,
+        "promised_minutes": 15,
+        "orders": 29343,
+        "mean_delivered_min": 12.51439866407661,
+        "median_delivered_min": 13.0,
+        "p90_delivered_min": 17.0,
+        "on_time_pct": 80.31216985311659,
+        "clipped_at_4_pct": 1.2234604505333468
+      }
+    ],
+    "delivered_minutes_floor_at_4_pct": 9.05,
+    "referential_integrity_missing_fks": 0,
+    "date_range_delivered_ist": [
+      "2026-08-03 06:00:31",
+      "2026-11-22 23:59:33"
+    ],
+    "date_range_raw_ist_incl_refunds": [
+      "2026-08-03 06:00:31",
+      "2026-11-23 05:03:47"
+    ]
+  },
+  "per_source_city_audit": [
+    {
+      "source_file": "orders.csv",
+      "total_rows": 340249,
+      "unique_city_values": 13,
+      "non_canonical_rows": 102359,
+      "pct_affected": 30.08,
+      "non_canonical_after_dedup": 101238,
+      "non_canonical_non_test_after_dedup": 100969
+    },
+    {
+      "source_file": "customers.csv",
+      "total_rows": 42000,
+      "unique_city_values": 4,
+      "non_canonical_rows": 0,
+      "pct_affected": 0.0
+    },
+    {
+      "source_file": "stores.csv",
+      "total_rows": 28,
+      "unique_city_values": 4,
+      "non_canonical_rows": 0,
+      "pct_affected": 0.0
+    },
+    {
+      "source_file": "riders.csv",
+      "total_rows": 240,
+      "unique_city_values": 4,
+      "non_canonical_rows": 0,
+      "pct_affected": 0.0
+    }
+  ],
+  "boundary_audit": {
+    "night_window_rule": "00:00:00 <= created_at_ist < 04:00:00",
+    "launch_cutoff_rule": "created_at_ist >= '2026-09-28 00:00:00'",
+    "orders_at_00_00_min": 184,
+    "orders_at_03_59_min": 36,
+    "orders_at_04_00_to_05_59": 0,
+    "latest_pre_launch_ist": "2026-09-27 23:59:27",
+    "earliest_post_launch_ist": "2026-09-28 00:00:28"
+  }
+}

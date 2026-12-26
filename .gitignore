@@ -1,0 +1,26 @@
+# Secrets & environment
+.env
+*.env.local
+
+# Raw / large data files (do not commit restricted data)
+data/raw/
+data/cleaned/
+data/zippto.db
+data/zippto.db-*
+
+# Local build tools & caches
+.tools/
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

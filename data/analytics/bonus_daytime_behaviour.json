@@ -1,0 +1,58 @@
+{
+  "night_buyers_count": 8968,
+  "day_only_or_inactive_count": 33032,
+  "post_launch_day_orders_per_user": {
+    "night_users": 3.439,
+    "non_night_users": 3.437,
+    "naive_diff": 0.002,
+    "p_value": 0.9602
+  },
+  "pre_launch_day_orders_per_user": {
+    "night_users": 3.454,
+    "non_night_users": 3.399,
+    "baseline_diff": 0.055,
+    "p_value": 0.1302
+  },
+  "did_change_pre_to_post": {
+    "night_users_change": -0.0148,
+    "non_night_users_change": 0.0382,
+    "did_estimate": -0.053,
+    "p_value": 0.0889,
+    "significant_95": false
+  },
+  "by_night_frequency_tier": [
+    {
+      "tier": "0 night orders",
+      "users": 33032,
+      "pre_day_orders_per_user": 3.399,
+      "post_day_orders_per_user": 3.437,
+      "delta_day_orders": 0.038,
+      "pct_change_day_orders": 1.12
+    },
+    {
+      "tier": "1 night order",
+      "users": 1281,
+      "pre_day_orders_per_user": 3.34,
+      "post_day_orders_per_user": 3.425,
+      "delta_day_orders": 0.086,
+      "pct_change_day_orders": 2.57
+    },
+    {
+      "tier": "2-3 night orders",
+      "users": 4116,
+      "pre_day_orders_per_user": 3.479,
+      "post_day_orders_per_user": 3.448,
+      "delta_day_orders": -0.031,
+      "pct_change_day_orders": -0.9
+    },
+    {
+      "tier": "4+ night orders",
+      "users": 3571,
+      "pre_day_orders_per_user": 3.466,
+      "post_day_orders_per_user": 3.434,
+      "delta_day_orders": -0.032,
+      "pct_change_day_orders": -0.92
+    }
+  ],
+  "interpretation": "Night buyers appear to order far more during the day post-launch, BUT checking pre-launch Weeks 1-8 reveals whether that is true habit formation or selection bias (already-heavy Zippto users adopting nights)."
+}

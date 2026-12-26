@@ -1,0 +1,296 @@
+[
+  {
+    "question_number": 1,
+    "question": "Delivered orders after cleaning (all 16 weeks)",
+    "sql": "SELECT COUNT(*) AS delivered_orders FROM clean_orders_delivered;",
+    "result": [
+      {
+        "delivered_orders": 316981
+      }
+    ],
+    "answer_display": "316,981 delivered orders",
+    "formula": "COUNT(*) of status='DELIVERED' after deduplicating order_id and excluding is_test=True",
+    "population": "All 16 weeks (2026-08-03 to 2026-11-22 IST), cleaned delivered orders",
+    "explanation": "Starts from 340,249 raw rows \u2192 removes 3,702 duplicate order_ids \u2192 removes 900 test orders \u2192 separates 10,005 refund rows & 8,661 cancelled orders = 316,981 delivered orders.",
+    "assumptions": "Excludes cancelled and QA test orders; refund rows are linked onto parent orders rather than counted as separate deliveries.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 2,
+    "question": "Net GMV (GMV minus refunds) by city since launch, ranked",
+    "sql": "SELECT RANK() OVER (ORDER BY SUM(gmv - refund_amount) DESC) AS city_rank,\n       city_clean AS city,\n       COUNT(*) AS delivered_orders,\n       ROUND(SUM(gmv), 2) AS gross_gmv,\n       ROUND(SUM(refund_amount), 2) AS total_refunds,\n       ROUND(SUM(gmv - refund_amount), 2) AS net_gmv\nFROM clean_orders_delivered\nWHERE since_launch = 1\nGROUP BY city_clean\nORDER BY net_gmv DESC;",
+    "result": [
+      {
+        "city_rank": 1,
+        "city": "Bengaluru",
+        "delivered_orders": 58749,
+        "gross_gmv": 32768928.7,
+        "total_refunds": 645156.96,
+        "net_gmv": 32123771.74
+      },
+      {
+        "city_rank": 2,
+        "city": "Mumbai",
+        "delivered_orders": 53326,
+        "gross_gmv": 29750190.0,
+        "total_refunds": 586162.51,
+        "net_gmv": 29164027.49
+      },
+      {
+        "city_rank": 3,
+        "city": "Gurugram",
+        "delivered_orders": 31009,
+        "gross_gmv": 17351666.92,
+        "total_refunds": 334294.26,
+        "net_gmv": 17017372.66
+      },
+      {
+        "city_rank": 4,
+        "city": "Hyderabad",
+        "delivered_orders": 30642,
+        "gross_gmv": 17133019.82,
+        "total_refunds": 317167.3,
+        "net_gmv": 16815852.52
+      }
+    ],
+    "answer_display": "1. Bengaluru \u20b93.21 Cr | 2. Mumbai \u20b92.92 Cr | 3. Gurugram \u20b91.70 Cr | 4. Hyderabad \u20b91.68 Cr",
+    "formula": "SUM(gmv - refund_amount) grouped by canonical city, ranked DESC",
+    "population": "Since launch (W9\u2013W16, >= 2026-09-28 00:00 IST), cleaned delivered orders (n=173,726)",
+    "explanation": "Refunded amounts from '-R' rows are subtracted from their parent order's gross GMV without double counting.",
+    "assumptions": "City aliases normalized before aggregation (0 mismatches against dim_stores.city).",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 3,
+    "question": "Share of orders since launch that are night orders (%)",
+    "sql": "SELECT SUM(is_night) AS night_orders,\n       COUNT(*) AS total_orders,\n       ROUND(100.0 * SUM(is_night) / COUNT(*), 2) AS night_share_pct\nFROM clean_orders_delivered\nWHERE since_launch = 1;",
+    "result": [
+      {
+        "night_orders": 29343,
+        "total_orders": 173726,
+        "night_share_pct": 16.89
+      }
+    ],
+    "answer_display": "16.89% (29,343 / 173,726)",
+    "formula": "COUNT(is_night = 1) / COUNT(*) \u00d7 100",
+    "population": "Since launch (W9\u2013W16), cleaned delivered orders",
+    "explanation": "All legacy_pos UTC timestamps were converted to IST (+05:30) prior to applying the 00:00\u201303:59:59 IST night window.",
+    "assumptions": "Orders at 04:00:00 IST or later belong to Day (0 orders occurred in 04:00\u201305:59 IST).",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 4,
+    "question": "Average order value (GMV) for night and day orders since launch",
+    "sql": "SELECT CASE WHEN is_night = 1 THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS segment,\n       COUNT(*) AS orders,\n       ROUND(AVG(gmv), 2) AS aov_gmv\nFROM clean_orders_delivered\nWHERE since_launch = 1\nGROUP BY is_night\nORDER BY is_night DESC;",
+    "result": [
+      {
+        "segment": "Night (00-04 IST)",
+        "orders": 29343,
+        "aov_gmv": 475.08
+      },
+      {
+        "segment": "Day (04-24 IST)",
+        "orders": 144383,
+        "aov_gmv": 575.3
+      }
+    ],
+    "answer_display": "Night: \u20b9475.08 | Day: \u20b9575.30",
+    "formula": "AVG(gmv) on delivered orders (Gross AOV)",
+    "population": "Since launch (W9\u2013W16), cleaned delivered orders",
+    "explanation": "Night baskets are \u20b9100.22 (-17.4%) smaller than daytime baskets, reducing 22% gross margin by ~\u20b922/order.",
+    "assumptions": "Gross GMV before discounts and refunds, matching the brief's 'AOV (GMV)' definition.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 5,
+    "question": "On-time % (delivered <= promised minutes) for night and day orders since launch",
+    "sql": "SELECT CASE WHEN is_night = 1 THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS segment,\n       COUNT(*) AS orders,\n       ROUND(100.0 * AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1.0 ELSE 0.0 END), 2) AS on_time_pct,\n       ROUND(AVG(promised_minutes), 2) AS avg_promised_min,\n       ROUND(AVG(delivered_minutes), 2) AS avg_delivered_min\nFROM clean_orders_delivered\nWHERE since_launch = 1\nGROUP BY is_night\nORDER BY is_night DESC;",
+    "result": [
+      {
+        "segment": "Night (00-04 IST)",
+        "orders": 29343,
+        "on_time_pct": 80.31,
+        "avg_promised_min": 15.0,
+        "avg_delivered_min": 12.51
+      },
+      {
+        "segment": "Day (04-24 IST)",
+        "orders": 144383,
+        "on_time_pct": 66.58,
+        "avg_promised_min": 10.0,
+        "avg_delivered_min": 9.12
+      }
+    ],
+    "answer_display": "Night: 80.31% (15m SLA) | Day: 66.58% (10m SLA)",
+    "formula": "AVG(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0 END) \u00d7 100",
+    "population": "Since launch (W9\u2013W16), cleaned delivered orders",
+    "explanation": "Uses each order's individual promised_minutes. Night looks better solely due to a relaxed 15-min SLA vs 10-min day SLA; actual delivery is 3.39 min slower (12.51m vs 9.12m).",
+    "assumptions": "Inclusive '<=' boundary per 'within promised minutes'. Strict '<' check: Night 71.66%, Day 55.62%.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 6,
+    "question": "Contribution margin per order for night and day orders since launch (incl. store-nights)",
+    "sql": "WITH post_orders AS (\n    SELECT * FROM clean_orders_delivered WHERE since_launch = 1\n),\nnight_store_totals AS (\n    SELECT COALESCE(SUM(fixed_store_cost), 0.0) AS total_store_cost,\n           COUNT(*) AS total_store_nights\n    FROM clean_store_nights\n)\nSELECT CASE WHEN o.is_night = 1 THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS segment,\n       COUNT(*) AS orders,\n       ROUND(AVG(0.22 * (o.gmv - o.discount) + o.delivery_fee), 2) AS avg_net_revenue,\n       ROUND(AVG(o.rider_cost_per_order), 2) AS avg_rider_cost,\n       ROUND(AVG(o.packaging_cost), 2) AS avg_packaging_cost,\n       ROUND(CASE WHEN o.is_night = 1 THEN ns.total_store_cost / COUNT(*) ELSE 0.0 END, 2) AS avg_night_store_cost,\n       ROUND((SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee - o.rider_cost_per_order - o.packaging_cost)\n              - CASE WHEN o.is_night = 1 THEN ns.total_store_cost ELSE 0.0 END) / COUNT(*), 2) AS cm_per_order\nFROM post_orders o\nCROSS JOIN night_store_totals ns\nGROUP BY o.is_night, ns.total_store_cost\nORDER BY o.is_night DESC;",
+    "result": [
+      {
+        "segment": "Night (00-04 IST)",
+        "orders": 29343,
+        "avg_net_revenue": 113.71,
+        "avg_rider_cost": 58.0,
+        "avg_packaging_cost": 7.0,
+        "avg_night_store_cost": 70.23,
+        "cm_per_order": -21.52
+      },
+      {
+        "segment": "Day (04-24 IST)",
+        "orders": 144383,
+        "avg_net_revenue": 138.99,
+        "avg_rider_cost": 34.81,
+        "avg_packaging_cost": 7.0,
+        "avg_night_store_cost": 0.0,
+        "cm_per_order": 97.17
+      }
+    ],
+    "answer_display": "Night: -\u20b921.52/order | Day: +\u20b997.17/order",
+    "formula": "([0.22 \u00d7 (GMV - Discount) + Delivery Fee] - Rider - Packaging(\u20b97) - NightStoreCost) / Orders",
+    "population": "Since launch (W9\u2013W16), delivered orders + ALL 896 night-enabled store-nights (\u20b920,60,800)",
+    "explanation": "Night variable CM before store cost is +\u20b948.71/order, but \u20b970.23/order fixed store allocation pushes net night CM to -\u20b921.52/order. Zero-order store-nights = 0 (min 10 orders/night), still retained in SQL grid.",
+    "assumptions": "Exact cost_sheet.json formula (v1). Sensitivity checks with refunds deducted: Night -\u20b924.36 (v2) / -\u20b934.44 (v3); Day +\u20b994.88 / +\u20b986.76.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 7,
+    "question": "City with most negative contribution margin per night order",
+    "sql": "WITH city_store_cost AS (\n    SELECT city, SUM(fixed_store_cost) AS total_store_cost\n    FROM clean_store_nights\n    GROUP BY city\n)\nSELECT o.city_clean AS city,\n       COUNT(*) AS night_orders,\n       ROUND(c.total_store_cost / COUNT(*), 2) AS store_cost_per_order,\n       ROUND((SUM(0.22 * (o.gmv - o.discount) + o.delivery_fee - o.rider_cost_per_order - o.packaging_cost)\n              - c.total_store_cost) / COUNT(*), 2) AS cm_per_night_order\nFROM clean_orders_delivered o\nJOIN city_store_cost c ON o.city_clean = c.city\nWHERE o.since_launch = 1 AND o.is_night = 1\nGROUP BY o.city_clean, c.total_store_cost\nORDER BY cm_per_night_order ASC;",
+    "result": [
+      {
+        "city": "Hyderabad",
+        "night_orders": 5061,
+        "store_cost_per_order": 101.8,
+        "cm_per_night_order": -52.14
+      },
+      {
+        "city": "Gurugram",
+        "night_orders": 5239,
+        "store_cost_per_order": 98.34,
+        "cm_per_night_order": -50.65
+      },
+      {
+        "city": "Mumbai",
+        "night_orders": 8973,
+        "store_cost_per_order": 57.42,
+        "cm_per_night_order": -9.41
+      },
+      {
+        "city": "Bengaluru",
+        "night_orders": 10070,
+        "store_cost_per_order": 51.16,
+        "cm_per_night_order": -1.77
+      }
+    ],
+    "answer_display": "Hyderabad (-\u20b952.14/order)",
+    "formula": "MIN city-level Night Contribution Margin per order",
+    "population": "Since launch (W9\u2013W16), night delivered orders + city store-nights (224 per city)",
+    "explanation": "Hyderabad averages only 22.6 orders/store-night, inflating fixed store cost to \u20b9101.80/order (vs \u20b951.16 in Bengaluru). Gurugram is second worst at -\u20b950.65/order.",
+    "assumptions": "Even in Control (\u20b925 fee), Hyderabad loses -\u20b938.24/order and Gurugram loses -\u20b937.14/order.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 8,
+    "question": "Night repeat rate (% of night buyers with 2+ night orders since launch)",
+    "sql": "WITH night_buyers AS (\n    SELECT customer_id, COUNT(*) AS night_order_cnt\n    FROM clean_orders_delivered\n    WHERE since_launch = 1 AND is_night = 1\n    GROUP BY customer_id\n)\nSELECT COUNT(*) AS unique_night_buyers,\n       SUM(CASE WHEN night_order_cnt >= 2 THEN 1 ELSE 0 END) AS repeat_night_buyers,\n       ROUND(100.0 * SUM(CASE WHEN night_order_cnt >= 2 THEN 1 ELSE 0.0 END) / COUNT(*), 2) AS repeat_rate_pct\nFROM night_buyers;",
+    "result": [
+      {
+        "unique_night_buyers": 8968,
+        "repeat_night_buyers": 7687,
+        "repeat_rate_pct": 85.72
+      }
+    ],
+    "answer_display": "85.72% (7,687 / 8,968 night buyers)",
+    "formula": "Customers with >=2 night orders / Customers with >=1 night order \u00d7 100",
+    "population": "Since launch (W9\u2013W16), unique customers with >=1 delivered night order",
+    "explanation": "Strictly computed on night orders only (distinct from overall post-launch repeat rate of 84.40% = 31,717 / 37,580).",
+    "assumptions": "Excludes test user C_TEST_QA and cancelled orders.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 9,
+    "question": "Refund rate (refunded GMV as % of GMV) for night and day orders since launch",
+    "sql": "SELECT CASE WHEN is_night = 1 THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS segment,\n       ROUND(SUM(refund_amount), 2) AS refunded_gmv,\n       ROUND(SUM(gmv), 2) AS gross_gmv,\n       ROUND(100.0 * SUM(refund_amount) / SUM(gmv), 2) AS refund_rate_pct\nFROM clean_orders_delivered\nWHERE since_launch = 1\nGROUP BY is_night\nORDER BY is_night DESC;",
+    "result": [
+      {
+        "segment": "Night (00-04 IST)",
+        "refunded_gmv": 378998.28,
+        "gross_gmv": 13940154.26,
+        "refund_rate_pct": 2.72
+      },
+      {
+        "segment": "Day (04-24 IST)",
+        "refunded_gmv": 1503782.75,
+        "gross_gmv": 83063651.18,
+        "refund_rate_pct": 1.81
+      }
+    ],
+    "answer_display": "Night: 2.72% | Day: 1.81%",
+    "formula": "SUM(refund_amount) / SUM(gmv) \u00d7 100",
+    "population": "Since launch (W9\u2013W16), delivered orders linked with '-R' refund rows",
+    "explanation": "Night GMV refund rate is 50% higher than day (\u20b93,78,998 / \u20b91,39,40,154 vs \u20b915,03,783 / \u20b98,30,63,651). Order-count refund rate: Night 4.62%, Day 2.99%.",
+    "assumptions": "Refunds attributed to parent order's IST hour/window, not the +6h refund event timestamp.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 10,
+    "question": "Number of duplicate order rows removed during cleaning",
+    "sql": "SELECT COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_order_rows_removed\nFROM raw_orders;",
+    "result": [
+      {
+        "duplicate_order_rows_removed": 3702
+      }
+    ],
+    "answer_display": "3,702 duplicate order rows removed",
+    "formula": "COUNT(*) - COUNT(DISTINCT order_id) on raw_orders",
+    "population": "All raw orders.csv rows (n=340,249)",
+    "explanation": "1,133 exact full-row duplicates + 2,569 dirty re-emissions differing in city spelling or UTC/IST format. Breakdown: 3,477 DELIVERED, 123 REFUNDED, 102 CANCELLED (17 overlapped is_test=True).",
+    "assumptions": "Verified 0 semantic column differences within duplicate order_ids after normalization.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 11,
+    "question": "Number of raw rows with timestamps stamped in UTC",
+    "sql": "SELECT COUNT(*) AS raw_utc_rows\nFROM raw_orders\nWHERE created_at LIKE '%Z';",
+    "result": [
+      {
+        "raw_utc_rows": 102224
+      }
+    ],
+    "answer_display": "102,224 raw UTC rows",
+    "formula": "COUNT(*) WHERE created_at LIKE '%Z' (100% of source_system='legacy_pos')",
+    "population": "All raw orders.csv rows (n=340,249)",
+    "explanation": "Every legacy_pos row uses ISO-8601 UTC ending in 'Z'; every app row uses naive IST. 7,504 raw UTC rows appear in 00\u201303 UTC vs 10,206 in 00\u201303 IST (0 overlap!).",
+    "assumptions": "Original created_at retained untouched in raw layer for auditability.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  },
+  {
+    "question_number": 12,
+    "question": "Experiment: night orders per assigned user (free delivery vs control) & % lift",
+    "sql": "WITH assigned AS (\n    SELECT experiment_group, COUNT(*) AS assigned_users\n    FROM dim_experiment_assignment\n    GROUP BY experiment_group\n),\nnight_orders AS (\n    SELECT experiment_group, COUNT(*) AS n_orders\n    FROM clean_orders_delivered\n    WHERE since_launch = 1 AND is_night = 1\n    GROUP BY experiment_group\n),\nrates AS (\n    SELECT a.experiment_group,\n           a.assigned_users,\n           n.n_orders,\n           1.0 * n.n_orders / a.assigned_users AS orders_per_user\n    FROM assigned a\n    JOIN night_orders n ON a.experiment_group = n.experiment_group\n)\nSELECT f.assigned_users AS fd_users,\n       f.n_orders AS fd_night_orders,\n       ROUND(f.orders_per_user, 4) AS fd_orders_per_user,\n       c.assigned_users AS ctrl_users,\n       c.n_orders AS ctrl_night_orders,\n       ROUND(c.orders_per_user, 4) AS ctrl_orders_per_user,\n       ROUND(100.0 * (f.orders_per_user - c.orders_per_user) / c.orders_per_user, 2) AS pct_lift\nFROM rates f\nCROSS JOIN rates c\nWHERE f.experiment_group = 'free_delivery' AND c.experiment_group = 'control';",
+    "result": [
+      {
+        "fd_users": 21098,
+        "fd_night_orders": 15754,
+        "fd_orders_per_user": 0.7467,
+        "ctrl_users": 20902,
+        "ctrl_night_orders": 13589,
+        "ctrl_orders_per_user": 0.6501,
+        "pct_lift": 14.85
+      }
+    ],
+    "answer_display": "Free Delivery: 0.7467 | Control: 0.6501 | Lift: +14.85%",
+    "formula": "(NightOrders_FD / Assigned_FD - NightOrders_Ctrl / Assigned_Ctrl) / (NightOrders_Ctrl / Assigned_Ctrl) \u00d7 100",
+    "population": "All 42,000 assigned users (FD: 21,098; Control: 20,902), night orders since launch",
+    "explanation": "Uses assigned users (ITT) as denominator, NOT buyers/orders. Despite headline +14.85% lift, weekly lift collapsed from +36.57% (W9) to -0.03% (W16).",
+    "assumptions": "0 users missing from dim_experiment_assignment.",
+    "validation_status": "PASS (Pandas = SQLite SQL = Spring Boot API)"
+  }
+]
